@@ -1,0 +1,107 @@
+
+import pygame
+import random
+pygame.init()
+screen = pygame.display.set_mode((800, 500))
+pygame.display.set_caption("Pong Game")
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+
+clock = pygame.time.Clock()
+
+font = pygame.font.SysFont(None, 50)
+small_font = pygame.font.SysFont(None, 35)
+
+left_paddle = pygame.Rect(30, 200, 15, 100)
+right_paddle = pygame.Rect(755, 200, 15, 100)
+ball = pygame.Rect(390, 240, 20, 20)
+ball_speed_x = 5
+ball_speed_y = 4
+left_score = 0
+right_score = 0
+game_over = False
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_RETURN and game_over:
+                left_score = 0
+                right_score = 0
+                ball.center = (400, 250)
+                ball_speed_x = 5
+                ball_speed_y = 4
+                game_over = False
+    keys = pygame.key.get_pressed()
+    if not game_over:
+        if keys[pygame.K_w] and left_paddle.top > 0:
+            left_paddle.y -= 6
+        if keys[pygame.K_s] and left_paddle.bottom < 500:
+            left_paddle.y += 6
+        if keys[pygame.K_UP] and right_paddle.top > 0:
+            right_paddle.y -= 6
+        if keys[pygame.K_DOWN] and right_paddle.bottom < 500:
+            right_paddle.y += 6
+        ball.x += ball_speed_x
+        ball.y += ball_speed_y
+        if ball.top <= 0 or ball.bottom >= 500:
+            ball_speed_y = -ball_speed_y
+        if ball.colliderect(left_paddle) and ball_speed_x < 0:
+            ball.left = left_paddle.right
+            ball_speed_x = -ball_speed_x
+            if ball_speed_x < 10:
+                ball_speed_x += 1
+        if ball.colliderect(right_paddle) and ball_speed_x > 0:
+            ball.right = right_paddle.left
+            ball_speed_x = -ball_speed_x
+            if ball_speed_x > -10:
+                ball_speed_x -= 1
+        if ball.left <= 0:
+            right_score += 1
+            ball.center = (400, 250)
+            ball_speed_x = random.choice([-5, 5])
+            ball_speed_y = random.choice([-4, 4])
+
+        if ball.right >= 800:
+            left_score += 1
+            ball.center = (400, 250)
+            ball_speed_x = random.choice([-5, 5])
+            ball_speed_y = random.choice([-4, 4])
+
+        if left_score == 5 or right_score == 5:
+            game_over = True
+
+    screen.fill(BLACK)
+
+    pygame.draw.line(screen, WHITE, (400, 0), (400, 500), 2)
+
+    pygame.draw.rect(screen, WHITE, left_paddle)
+    pygame.draw.rect(screen, WHITE, right_paddle)
+
+    pygame.draw.ellipse(screen, WHITE, ball)
+
+    score1 = font.render(str(left_score), True, WHITE)
+    score2 = font.render(str(right_score), True, WHITE)
+
+    screen.blit(score1, (300, 20))
+    screen.blit(score2, (480, 20))
+
+    if game_over:
+
+        if left_score == 5:
+            winner = "Player 1 Wins!"
+        else:
+            winner = "Player 2 Wins!"
+
+        text = font.render(winner, True, WHITE)
+        restart = small_font.render("Press ENTER to Restart", True, WHITE)
+
+        screen.blit(text, (230, 200))
+        screen.blit(restart, (260, 270))
+
+    pygame.display.update()
+
+    clock.tick(60)
+
+pygame.quit()
