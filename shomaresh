@@ -1,0 +1,10 @@
+
+my_list = [2, 5, 2, "ali", "sara", 5, 2, "ali", 8, "sara"]
+frequency = {}
+for item in my_list:
+    if item in frequency:
+        frequency[item] += 1
+    else:
+        frequency[item] = 1
+print("فراوانی اعضای لیست:")
+print(frequency)
