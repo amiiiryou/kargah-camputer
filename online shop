@@ -1,0 +1,20 @@
+
+anbar = {
+    "laptop": 5,
+    "mobile": 10,
+    "mouse": 8,
+    "keyboard": 4
+}
+print("لیست انبار:", anbar)
+anbar["tablet"] = 6
+print("بعد از اضافه کردن محصول:", anbar)
+anbar["mobile"] = 15
+print("بعد از آپدیت تعداد:", anbar) 
+del anbar["mouse"]
+print("بعد از حذف محصول:", anbar)
+product = input("نام محصول را وارد کنید: ")
+if product in anbar:
+    print("این محصول در انبار موجود است.")
+    print("تعداد محصول:", anbar[product])
+else:
+    print("این محصول در انبار موجود نیست.")
